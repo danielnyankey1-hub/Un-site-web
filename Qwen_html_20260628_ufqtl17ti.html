@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍 Le Tour du Monde des Superficies</title>
+<style>
+  :root {
+    --bg-primary: #0a1628;
+    --bg-secondary: #0f2440;
+    --bg-card: rgba(20, 45, 80, 0.6);
+    --bg-card-hover: rgba(30, 65, 110, 0.8);
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-cyan: #06b6d4;
+    --text-primary: #e0f2fe;
+    --text-secondary: #94a3b8;
+    --border: rgba(59, 130, 246, 0.2);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --gradient-earth: linear-gradient(135deg, #1e3a8a 0%, #065f46 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.15) 0%, transparent 40%);
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    position: relative;
+  }
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* TOP 5 */
+  .top-section {
+    margin: 2rem 0 3rem;
+  }
+  .top-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-cyan);
+  }
+  .top-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .top-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    position: relative;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .top-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  }
+  .top-card:hover {
+    transform: translateY(-5px);
+    background: var(--bg-card-hover);
+    box-shadow: var(--shadow);
+  }
+  .top-rank {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.8rem;
+    font-size: 2rem;
+    font-weight: 900;
+    opacity: 0.15;
+    color: var(--accent-green);
+  }
+  .top-flag {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .top-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .top-area {
+    color: var(--accent-green);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  /* CONTROLS */
+  .controls {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .search-bar {
+    position: relative;
+    flex: 1;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 0.9rem 1rem 0.9rem 3rem;
+    background: rgba(10, 22, 40, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+  .search-bar input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  }
+  .search-bar::before {
+    content: '🔍';
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+  }
+  .filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .filter-btn, .sort-btn {
+    padding: 0.6rem 1.2rem;
+    background: rgba(10, 22, 40, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .sort-btn:hover {
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+  }
+  .filter-btn.active {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+    color: white;
+    border-color: transparent;
+  }
+  .sort-btn {
+    margin-left: auto;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2));
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+  }
+  .sort-btn:hover {
+    transform: scale(1.03);
+  }
+
+  /* COUNTRY GRID */
+  .country-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+  }
+  .country-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .country-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(59, 130, 246, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .country-card:hover {
+    transform: translateY(-4px);
+    background: var(--bg-card-hover);
+    border-color: var(--accent-blue);
+    box-shadow: var(--shadow);
+  }
+  .country-card:hover::after { opacity: 1; }
+  .card-flag {
+    font-size: 3rem;
+    margin-bottom: 0.8rem;
+  }
+  .card-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .card-continent {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .card-area {
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .card-area-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.3s;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal {
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 550px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.4s;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .modal-close:hover {
+    background: rgba(239, 68, 68, 0.3);
+    transform: rotate(90deg);
+  }
+  .modal-flag {
+    font-size: 5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .modal-name {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .modal-continent {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+  .modal-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .info-item {
+    background: rgba(10, 22, 40, 0.6);
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .info-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+  .info-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .modal-description {
+    background: rgba(10, 22, 40, 0.6);
+    padding: 1.2rem;
+    border-radius: 12px;
+    border-left: 3px solid var(--accent-green);
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+    grid-column: 1 / -1;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    .modal-info { grid-template-columns: 1fr; }
+    .sort-btn { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌍 Le Tour du Monde des Superficies</h1>
+  <p>Explorez les pays du monde à travers leurs dimensions géographiques</p>
+</header>
+
+<div class="container">
+
+  <!-- TOP 5 -->
+  <section class="top-section">
+    <h2>🏆 Top 5 des plus grands pays</h2>
+    <div class="top-grid" id="topGrid"></div>
+  </section>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Rechercher un pays...">
+    </div>
+    <div class="filters-row">
+      <button class="filter-btn active" data-continent="all">🌐 Tous</button>
+      <button class="filter-btn" data-continent="Afrique">🌍 Afrique</button>
+      <button class="filter-btn" data-continent="Asie">🌏 Asie</button>
+      <button class="filter-btn" data-continent="Europe">🌍 Europe</button>
+      <button class="filter-btn" data-continent="Amérique">🌎 Amérique</button>
+      <button class="filter-btn" data-continent="Océanie">🏝️ Océanie</button>
+      <button class="sort-btn" id="sortBtn">⬇️ Tri : Plus grand → Plus petit</button>
+    </div>
+  </div>
+
+  <!-- COUNTRY GRID -->
+  <div class="country-grid" id="countryGrid"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<footer>
+  <p>🌐 Atlas Contemporain — Données géographiques du monde</p>
+</footer>
+
+<script>
+// ============ BASE DE DONNÉES DES PAYS ============
+const countries = [
+  // ASIE
+  { name: "Russie", flag: "🇷🇺", continent: "Asie", area: 17098242, capital: "Moscou", population: 144100000, desc: "Le plus vaste pays du monde, s'étendant sur onze fuseaux horaires de l'Europe de l'Est à l'océan Pacifique." },
+  { name: "Chine", flag: "🇨🇳", continent: "Asie", area: 9596961, capital: "Pékin", population: 1412000000, desc: "Civilisation millénaire et deuxième économie mondiale, la Chine possède des paysages variés allant des déserts aux montagnes himalayennes." },
+  { name: "Inde", flag: "🇮🇳", continent: "Asie", area: 3287263, capital: "New Delhi", population: 1428000000, desc: "Pays le plus peuplé du monde, l'Inde est un sous-continent aux cultures, langues et religions d'une diversité exceptionnelle." },
+  { name: "Kazakhstan", flag: "🇰🇿", continent: "Asie", area: 2724900, capital: "Astana", population: 19400000, desc: "Plus grand pays enclavé au monde, le Kazakhstan est une steppe immense riche en ressources naturelles." },
+  { name: "Arabie saoudite", flag: "🇸🇦", continent: "Asie", area: 2149690, capital: "Riyad", population: 36400000, desc: "Cœur de la péninsule arabique, le royaume abrite les deux villes saintes de l'islam : La Mecque et Médine." },
+  { name: "Indonésie", flag: "🇮🇩", continent: "Asie", area: 1904569, capital: "Jakarta", population: 277000000, desc: "Archipel de plus de 17 000 îles, l'Indonésie est le plus grand pays musulman du monde." },
+  { name: "Iran", flag: "🇮🇷", continent: "Asie", area: 1648195, capital: "Téhéran", population: 88500000, desc: "Ancienne Perse, l'Iran est un carrefour historique entre Orient et Occident au patrimoine culturel exceptionnel." },
+  { name: "Mongolie", flag: "🇲🇳", continent: "Asie", area: 1564116, capital: "Oulan-Bator", population: 3400000, desc: "Terre de steppes et de l'héritage de Gengis Khan, la Mongolie est l'un des pays les moins densément peuplés." },
+  { name: "Pakistan", flag: "🇵🇰", continent: "Asie", area: 881913, capital: "Islamabad", population: 240000000, desc: "Situé au carrefour de l'Asie du Sud, le Pakistan abrite une partie de la chaîne himalayenne dont le K2." },
+  { name: "Turquie", flag: "🇹🇷", continent: "Asie", area: 783562, capital: "Ankara", population: 85300000, desc: "Pont entre l'Europe et l'Asie, la Turquie possède un patrimoine historique riche d'Istanbul à la Cappadoce." },
+  { name: "Japon", flag: "🇯🇵", continent: "Asie", area: 377975, capital: "Tokyo", population: 125000000, desc: "Archipel volcanique alliant traditions ancestrales et innovation technologique de pointe." },
+  { name: "Vietnam", flag: "🇻🇳", continent: "Asie", area: 331212, capital: "Hanoï", population: 99500000, desc: "Pays allongé d'Asie du Sud-Est connu pour ses rizières en terrasses et sa baie d'Along." },
+  { name: "Malaisie", flag: "🇲🇾", continent: "Asie", area: 330803, capital: "Kuala Lumpur", population: 33600000, desc: "Fédération d'Asie du Sud-Est partagée entre péninsule et île de Bornéo, riche en forêts tropicales." },
+
+  // AMÉRIQUE
+  { name: "Canada", flag: "🇨🇦", continent: "Amérique", area: 9984670, capital: "Ottawa", population: 40000000, desc: "Deuxième plus grand pays du monde, le Canada est célèbre pour ses immenses forêts, lacs et espaces sauvages." },
+  { name: "États-Unis", flag: "🇺🇸", continent: "Amérique", area: 9833517, capital: "Washington D.C.", population: 334000000, desc: "Superpuissance mondiale aux paysages variés, des gratte-ciels de New York aux canyons de l'Arizona." },
+  { name: "Brésil", flag: "🇧🇷", continent: "Amérique", area: 8515767, capital: "Brasília", population: 215000000, desc: "Géant d'Amérique du Sud abritant la majeure partie de la forêt amazonienne, poumon vert de la planète." },
+  { name: "Argentine", flag: "🇦🇷", continent: "Amérique", area: 2780400, capital: "Buenos Aires", population: 46300000, desc: "Pays de la pampa, du tango et de la Patagonie, l'Argentine s'étend du subtropical aux glaciers austraux." },
+  { name: "Mexique", flag: "🇲🇽", continent: "Amérique", area: 1964375, capital: "Mexico", population: 128900000, desc: "Berceau des civilisations maya et aztèque, le Mexique allie patrimoine précolombien et culture vivante." },
+  { name: "Pérou", flag: "🇵🇪", continent: "Amérique", area: 1285216, capital: "Lima", population: 34000000, desc: "Terre des Incas et du Machu Picchu, le Pérou offre une diversité géographique entre Andes, côte et Amazonie." },
+  { name: "Colombie", flag: "🇨🇴", continent: "Amérique", area: 1141748, capital: "Bogotá", population: 52000000, desc: "Pays mégadivers d'Amérique du Sud, entre Andes, Amazonie et côtes caribéenne et pacifique." },
+  { name: "Chili", flag: "🇨🇱", continent: "Amérique", area: 756102, capital: "Santiago", population: 19500000, desc: "Longue bande de terre entre les Andes et le Pacifique, le Chili s'étend du désert d'Atacama aux glaciers." },
+  { name: "Venezuela", flag: "🇻🇪", continent: "Amérique", area: 916445, capital: "Caracas", population: 28400000, desc: "Pays du Salto Ángel, la plus haute cascade du monde, et des vastes llanos sud-américains." },
+  { name: "Bolivie", flag: "🇧🇴", continent: "Amérique", area: 1098581, capital: "Sucre", population: 12200000, desc: "Cœur de l'Amérique du Sud, la Bolivie abrite le salar d'Uyuni, plus grand désert de sel au monde." },
+
+  // AFRIQUE
+  { name: "Algérie", flag: "🇩🇿", continent: "Afrique", area: 2381741, capital: "Alger", population: 45600000, desc: "Plus grand pays d'Afrique, l'Algérie est dominée par le Sahara tout en possédant une façade méditerranéenne." },
+  { name: "RD Congo", flag: "🇨🇩", continent: "Afrique", area: 2344858, capital: "Kinshasa", population: 102000000, desc: "Géant d'Afrique centrale, la RD Congo abrite la deuxième plus grande forêt tropicale du monde." },
+  { name: "Soudan", flag: "🇸🇩", continent: "Afrique", area: 1886068, capital: "Khartoum", population: 47000000, desc: "Carrefour entre le monde arabe et l'Afrique subsaharienne, au confluent du Nil Bleu et du Nil Blanc." },
+  { name: "Libye", flag: "🇱🇾", continent: "Afrique", area: 1759540, capital: "Tripoli", population: 7000000, desc: "Pays majoritairement désertique bordé par la Méditerranée, riche en vestiges romains et grecs." },
+  { name: "Tchad", flag: "🇹🇩", continent: "Afrique", area: 1284000, capital: "N'Djamena", population: 17700000, desc: "Carrefour de l'Afrique sahélienne, le Tchad doit son nom au lac Tchad, en forte régression." },
+  { name: "Afrique du Sud", flag: "🇿🇦", continent: "Afrique", area: 1221037, capital: "Pretoria", population: 60400000, desc: "Nation arc-en-ciel à la pointe sud du continent, dotée d'une biodiversité exceptionnelle." },
+  { name: "Égypte", flag: "🇪🇬", continent: "Afrique", area: 1002450, capital: "Le Caire", population: 110000000, desc: "Berceau de l'une des plus anciennes civilisations, l'Égypte est traversée par le Nil mythique." },
+  { name: "Nigeria", flag: "🇳🇬", continent: "Afrique", area: 923768, capital: "Abuja", population: 223800000, desc: "Géant démographique et économique de l'Afrique, le Nigeria est la première puissance du continent." },
+  { name: "Namibie", flag: "🇳🇦", continent: "Afrique", area: 825615, capital: "Windhoek", population: 2600000, desc: "Pays des grands espaces et du désert du Namib, parmi les plus anciens du monde." },
+  { name: "Maroc", flag: "🇲🇦", continent: "Afrique", area: 446550, capital: "Rabat", population: 37800000, desc: "Royaume du Maghreb entre Atlantique et Méditerranée, aux paysages variés des Atlas au Sahara." },
+  { name: "Éthiopie", flag: "🇪🇹", continent: "Afrique", area: 1104300, capital: "Addis-Abeba", population: 126000000, desc: "Berceau de l'humanité et seul pays africain à n'avoir jamais été colonisé, riche en histoire chrétienne ancienne." },
+
+  // EUROPE
+  { name: "Ukraine", flag: "🇺🇦", continent: "Europe", area: 603500, capital: "Kiev", population: 37000000, desc: "Plus grand pays entièrement européen, l'Ukraine est le grenier du continent avec ses terres noires fertiles." },
+  { name: "France", flag: "🇫🇷", continent: "Europe", area: 551695, capital: "Paris", population: 68000000, desc: "Hexagone aux multiples paysages, de la Méditerranée aux Alpes, patrimoine culturel mondialement reconnu." },
+  { name: "Espagne", flag: "🇪🇸", continent: "Europe", area: 505990, capital: "Madrid", population: 47400000, desc: "Péninsule ibérique aux cultures régionales riches, du flamenco andalou aux plages méditerranéennes." },
+  { name: "Suède", flag: "🇸🇪", continent: "Europe", area: 450295, capital: "Stockholm", population: 10500000, desc: "Royaume scandinave aux vastes forêts boréales et aux milliers de lacs, modèle de développement durable." },
+  { name: "Finlande", flag: "🇫🇮", continent: "Europe", area: 338424, capital: "Helsinki", population: 5600000, desc: "Pays des mille lacs et des aurores boréales, réputé pour son système éducatif et son bien-être." },
+  { name: "Norvège", flag: "🇳🇴", continent: "Europe", area: 323802, capital: "Oslo", population: 5500000, desc: "Terre des fjords spectaculaires et de l'or blanc, la Norvège s'étire le long de la côte atlantique." },
+  { name: "Pologne", flag: "🇵🇱", continent: "Europe", area: 312696, capital: "Varsovie", population: 37700000, desc: "Grand pays d'Europe centrale à l'histoire mouvementée, entre plaines du Nord et montagnes des Tatras." },
+  { name: "Italie", flag: "🇮🇹", continent: "Europe", area: 301340, capital: "Rome", population: 58900000, desc: "Botte méditerranéenne au patrimoine artistique et historique inégalé, des ruines romaines à la Renaissance." },
+  { name: "Royaume-Uni", flag: "🇬🇧", continent: "Europe", area: 242495, capital: "Londres", population: 67700000, desc: "Archipel britannique au passé impérial, mêlant traditions royales et modernité londonienne." },
+  { name: "Roumanie", flag: "🇷🇴", continent: "Europe", area: 238397, capital: "Bucarest", population: 19000000, desc: "Pays d'Europe de l'Est aux Carpates mystérieuses et aux monastères peints de Bucovine." },
+  { name: "Allemagne", flag: "🇩🇪", continent: "Europe", area: 357022, capital: "Berlin", population: 84400000, desc: "Cœur économique de l'Europe, l'Allemagne allie puissance industrielle et riche patrimoine culturel." },
+  { name: "Grèce", flag: "🇬🇷", continent: "Europe", area: 131957, capital: "Athènes", population: 10400000, desc: "Berceau de la démocratie et de la philosophie occidentale, entre mer Égée et montagnes." },
+
+  // OCÉANIE
+  { name: "Australie", flag: "🇦🇺", continent: "Océanie", area: 7692024, capital: "Canberra", population: 26400000, desc: "Continent-pays aux écosystèmes uniques, du Grand Barrier Reef à l'Outback rouge." },
+  { name: "Papouasie-Nouvelle-Guinée", flag: "🇵🇬", continent: "Océanie", area: 462840, capital: "Port Moresby", population: 10300000, desc: "L'un des pays les plus diversifiés culturellement au monde avec plus de 800 langues parlées." },
+  { name: "Nouvelle-Zélande", flag: "🇳🇿", continent: "Océanie", area: 268021, capital: "Wellington", population: 5200000, desc: "Archipel du Pacifique Sud aux paysages spectaculaires popularisés par la trilogie du Seigneur des Anneaux." },
+  { name: "Fidji", flag: "🇫🇯", continent: "Océanie", area: 18274, capital: "Suva", population: 930000, desc: "Archipel mélanésien paradisiaque aux lagons turquoise et à l'hospitalité légendaire." }
+];
+
+// ============ ÉTAT DE L'APPLICATION ============
+let currentFilter = 'all';
+let currentSearch = '';
+let sortDescending = true;
+
+// ============ FONCTIONS UTILITAIRES ============
+const formatNumber = (n) => n.toLocaleString('fr-FR');
+
+function getFilteredCountries() {
+  let list = [...countries];
+  if (currentFilter !== 'all') {
+    list = list.filter(c => c.continent === currentFilter);
+  }
+  if (currentSearch) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(c => c.name.toLowerCase().includes(q));
+  }
+  list.sort((a, b) => sortDescending ? b.area - a.area : a.area - b.area);
+  return list;
+}
+
+// ============ RENDU ============
+function renderTop5() {
+  const top = [...countries].sort((a, b) => b.area - a.area).slice(0, 5);
+  const grid = document.getElementById('topGrid');
+  grid.innerHTML = top.map((c, i) => `
+    <div class="top-card" data-name="${c.name}">
+      <span class="top-rank">#${i + 1}</span>
+      <div class="top-flag">${c.flag}</div>
+      <div class="top-name">${c.name}</div>
+      <div class="top-area">${formatNumber(c.area)} km²</div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.top-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const country = countries.find(c => c.name === card.dataset.name);
+      openModal(country);
+    });
+  });
+}
+
+function renderCountries() {
+  const list = getFilteredCountries();
+  const grid = document.getElementById('countryGrid');
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="no-results">😕 Aucun pays ne correspond à votre recherche.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(c => `
+    <div class="country-card" data-name="${c.name}">
+      <div class="card-flag">${c.flag}</div>
+      <div class="card-name">${c.name}</div>
+      <div class="card-continent">🌐 ${c.continent}</div>
+      <div class="card-area-label">Superficie</div>
+      <div class="card-area">${formatNumber(c.area)} km²</div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.country-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const country = countries.find(c => c.name === card.dataset.name);
+      openModal(country);
+    });
+  });
+}
+
+function openModal(country) {
+  const content = document.getElementById('modalContent');
+  const density = (country.population / country.area).toFixed(1);
+  content.innerHTML = `
+    <div class="modal-flag">${country.flag}</div>
+    <h2 class="modal-name">${country.name}</h2>
+    <div class="modal-continent">🌐 ${country.continent}</div>
+    <div class="modal-info">
+      <div class="info-item">
+        <div class="info-label">Capitale</div>
+        <div class="info-value">🏛️ ${country.capital}</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Population</div>
+        <div class="info-value">👥 ${formatNumber(country.population)}</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Superficie</div>
+        <div class="info-value">📐 ${formatNumber(country.area)} km²</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Densité</div>
+        <div class="info-value">📊 ${density} hab/km²</div>
+      </div>
+    </div>
+    <div class="modal-description">${country.desc}</div>
+  `;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+// ============ ÉVÉNEMENTS ============
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  currentSearch = e.target.value;
+  renderCountries();
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.continent;
+    renderCountries();
+  });
+});
+
+document.getElementById('sortBtn').addEventListener('click', () => {
+  sortDescending = !sortDescending;
+  const btn = document.getElementById('sortBtn');
+  btn.textContent = sortDescending ? '⬇️ Tri : Plus grand → Plus petit' : '⬆️ Tri : Plus petit → Plus grand';
+  renderCountries();
+});
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modalOverlay') closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ============ INITIALISATION ============
+renderTop5();
+renderCountries();
+</script>
+
+</body>
+</html>
